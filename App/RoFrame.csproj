@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.1.1</Version>
+    <Product>RoFrame</Product>
+    <ApplicationIcon>Assets\RoFrame.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <Using Include="System.IO" />
+    <EmbeddedResource Include="Licenses/*" />
+    <Resource Include="Assets\RoFrame.ico;Assets\RoFrame.png" />
+  </ItemGroup>
+</Project>

@@ -17,11 +17,11 @@ RoFrame aims to give players greater control over their Roblox experience withou
 
 ## Installation
 
-1. Download `RoFrame.exe` from the Releases page.
-2. Launch the executable.
-3. Select your desired FPS limit.
-4. Enable RoFrame.
-5. Restart Roblox if necessary.
+1. Launch the portable x64 `RoFrame.exe`.
+2. Close Roblox Player, choose a cap, switch on **FPS adjustment**, and click **Apply**.
+3. Reopen Roblox. To restore the original cap, close Roblox, switch off **FPS adjustment**, and click **Apply** again.
+
+RoFrame v0.1.1 uses WPF and [WPF UI](https://github.com/lepoco/wpfui). The app reuses existing preferences and backups under `%LOCALAPPDATA%\RobloxFpsUnlocker`. **Unlimited** writes 9999 to the settings file. **Configured FPS cap** shows the saved setting, while actual frame rate can differ.
 
 ## How it works
 
@@ -49,6 +49,15 @@ Custom FPS limits above 240 are not officially supported by Roblox and may be re
 
 - Windows 10 or Windows 11 (64-bit).
 - Roblox Player installed.
+
+## Build and test
+
+Use the .NET 8 SDK. The first build may download dependencies. The published executable includes its runtime and works offline.
+
+```powershell
+dotnet run --project Tests/Tests.csproj
+dotnet publish App/RoFrame.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o publish
+```
 
 ## Development status
 
